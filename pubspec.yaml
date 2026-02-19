@@ -1,0 +1,38 @@
+name: sc_pro
+description: Offline AI Summarizer — on-device text summarization from JSON data using flutter_gemma.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # On-device LLM inference (wraps MediaPipe GenAI + LiteRT-LM)
+  # Supports: SmolLM 135M, Gemma 3 270M/1B, Qwen 0.6B, Phi-4 Mini, etc.
+  flutter_gemma: ^0.12.4
+
+  # State management
+  provider: ^6.1.2
+
+  # Local file path resolution (for checking if model is already downloaded)
+  path_provider: ^2.1.4
+
+  # Persisting model selection & download state across app restarts
+  shared_preferences: ^2.2.3
+
+  # Dart convert (dart:convert is built-in, no extra dep needed)
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample_data.json
